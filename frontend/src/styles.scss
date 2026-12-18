@@ -45,9 +45,10 @@ app-books-list-page {
   .library-page {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto 1fr auto;
     min-height: 100vh;
-    overflow: hidden;
+    overflow-x: clip;
     background:
       radial-gradient(circle at 72% 3%, rgb(255 255 255 / 70%) 0 8%, transparent 26%),
       linear-gradient(180deg, #fffaff 0%, #fbf7fd 47%, #fff 100%);
@@ -55,6 +56,10 @@ app-books-list-page {
   }
 
   .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    align-self: start;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -94,8 +99,16 @@ app-books-list-page {
     box-shadow: 0 0 0 1px rgb(255 255 255 / 40%);
   }
 
+  .brand-lockup > span:last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .header-actions {
     display: inline-flex;
+    flex: 0 0 auto;
     align-items: center;
     gap: 11px;
   }
@@ -163,6 +176,7 @@ app-books-list-page {
   }
 
   .search-hero {
+    min-width: 0;
     padding: 20px 14px 8px;
   }
 

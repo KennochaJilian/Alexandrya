@@ -7,7 +7,7 @@
 
     <div class="header-actions">
       @if (isAdmin()) {
-        <a class="icon-button admin-button" routerLink="/admin" title="Administration">
+        <a class="icon-button admin-button" routerLink="/admin" title="Administration" aria-label="Administration">
           <svg lucideShield aria-hidden="true" [size]="21"></svg>
         </a>
       }
@@ -23,7 +23,7 @@
         <svg lucideHeart aria-hidden="true" [size]="22"></svg>
       </button>
 
-      <a class="icon-button user-button" routerLink="/profile" [title]="currentUser()?.email || 'Compte'">
+      <a class="icon-button user-button" routerLink="/profile" aria-label="Mon profil" [title]="currentUser()?.email || 'Mon profil'">
         <svg lucideCircleUser aria-hidden="true" [size]="24"></svg>
       </a>
 
