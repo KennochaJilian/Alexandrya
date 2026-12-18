@@ -13,7 +13,6 @@ pool:
 
 variables:
   nodeVersion: '22.x'
-  angularBuildHeapMb: '512'
   dockerRegistryServiceConnection: 'dockerhub-alexandrya'
   dockerRepository: 'codinaaranxa/alexandrya-api'
   frontendDistPath: 'frontend/dist/frontend/browser'
@@ -41,7 +40,7 @@ stages:
           - script: npm run build
             displayName: Build backend and frontend
             env:
-              ANGULAR_BUILD_HEAP_MB: $(angularBuildHeapMb)
+              NODE_OPTIONS: '--max-old-space-size=3072'
               NG_BUILD_MAX_WORKERS: '1'
               NG_BUILD_PARALLEL_TS: '0'
               GOMAXPROCS: '1'

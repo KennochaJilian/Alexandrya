@@ -96,7 +96,7 @@ Il ne consomme donc pas d'agent Microsoft-hosted.
 
 Le pipeline et `npm run build --workspace frontend` limitent Angular à un worker, compilent TypeScript sans worker séparé et limitent le parallélisme d’esbuild. Le build de production conserve la minification et la vérification des types, avec les source maps désactivées. Le build peut prendre plus de temps.
 
-Le plafond V8 de l’ancienne génération est de 512 Mio par défaut. Ce plafond ne couvre pas toute la RAM du build : esbuild et les allocations natives utilisent aussi de la mémoire. En cas d’erreur de heap V8, augmenter `angularBuildHeapMb` dans le pipeline ou définir `ANGULAR_BUILD_HEAP_MB` pour un build local.
+Le plafond V8 de l’ancienne génération est de 3 072 Mio par défaut, via `NODE_OPTIONS=--max-old-space-size=3072`. Pour le modifier, ajuster `NODE_OPTIONS` dans l’étape de build Azure ou dans l’environnement local. Ce plafond ne couvre pas toute la RAM du build : esbuild et les allocations natives utilisent aussi de la mémoire.
 
 ## Deploiement du front Apache
 
