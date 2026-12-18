@@ -4,8 +4,8 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
+    "build": "node scripts/build-angular.mjs",
+    "watch": "npm run build -- --watch --configuration development",
     "test": "ng test",
     "prebuild": "node scripts/prepare-reader-assets.mjs",
     "prestart": "node scripts/prepare-reader-assets.mjs"
